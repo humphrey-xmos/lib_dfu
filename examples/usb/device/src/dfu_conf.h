@@ -1,0 +1,22 @@
+// Copyright 2026 XMOS LIMITED.
+// This Software is subject to the terms of the XMOS Public Licence: Version 1.
+
+#ifndef DFU_CONF_H
+#define DFU_CONF_H
+
+#include "app_usb_indices.h"
+
+#define DFU_ENABLE 1
+#define DFU_USB_EN 1
+#define DFU_CONTROL_SERVER 0
+
+#define DFU_VENDOR_ID 0x20b1
+
+#define DFU_PID 0x9101
+
+#define DFU_MANUFACTURER_STR_INDEX USER_MANUFACTURER_STR_INDEX
+#define DFU_PRODUCT_STR_INDEX USER_PRODUCT_STR_INDEX
+#define DFU_SERIAL_NUMBER_STR_INDEX USER_SERIAL_NUMBER_STR_INDEX
+#define DFU_INTERFACE_STR_INDEX USER_DFU_INTERFACE_STR_INDEX
+
+#endif // DFU_CONF_H
