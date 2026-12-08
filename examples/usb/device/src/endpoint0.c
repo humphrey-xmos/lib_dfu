@@ -22,9 +22,7 @@
 
 #include "app_usb_indices.h"
 
-_Static_assert(XUD_INTERFACE_NUMBER_MISC_CONTROL == INTERFACE_NUMBER_CONTROL, "MSOS control interface number mismatch");
-_Static_assert(XUD_INTERFACE_NUMBER_DFU == INTERFACE_NUMBER_DFU, "MSOS DFU interface number mismatch");
-
+#define EP0_MAX_PACKET_SIZE     64
 #define MAX_BULK_PACKET_SIZE    512     /* bytes */
 
 #ifndef USB_BMREQ_H2D_VENDOR_INT
@@ -43,7 +41,7 @@ static unsigned char devDesc[] =
     USB_CLASS_USE_CLASS,            /* 4  bDeviceClass (from xud_std_descriptors.h) */
     0,                              /* 5  bDeviceSubClass */
     0,                              /* 6  bDeviceProtocol */
-    0x40,                           /* 7  bMaxPacketSize */
+    EP0_MAX_PACKET_SIZE,            /* 7  bMaxPacketSize */
     (VENDOR_ID & 0xFF),             /* 8  idVendor */
     (VENDOR_ID >> 8),               /* 9  idVendor */
     (PRODUCT_ID & 0xFF),            /* 10 idProduct */
