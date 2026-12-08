@@ -36,20 +36,20 @@ _Static_assert(XUD_INTERFACE_NUMBER_DFU == INTERFACE_NUMBER_DFU, "MSOS DFU inter
 /* Device Descriptor */
 static unsigned char devDesc[] =
 {
-    0x12,                     /* 0  bLength */
-    USB_DESCTYPE_DEVICE,      /* 1  bdescriptorType */
-    (XUD_BCD_USB & 0xFF),     /* 2  bcdUSB */
-    (XUD_BCD_USB >> 8),       /* 3  bcdUSB */
-    USB_CLASS_USE_CLASS,      /* 4  bDeviceClass (from xud_std_descriptors.h) */
-    0,                        /* 5  bDeviceSubClass */
-    0,                        /* 6  bDeviceProtocol */
-    0x40,                     /* 7  bMaxPacketSize */
-    (VENDOR_ID & 0xFF),       /* 8  idVendor */
-    (VENDOR_ID >> 8),         /* 9  idVendor */
-    (PRODUCT_ID & 0xFF),      /* 10 idProduct */
-    (PRODUCT_ID >> 8),        /* 11 idProduct */
-    (DFU_BCD_DEVICE & 0xFF),  /* 12 bcdDevice */
-    (DFU_BCD_DEVICE >> 8),    /* 13 bcdDevice */
+    0x12,                           /* 0  bLength */
+    USB_DESCTYPE_DEVICE,            /* 1  bdescriptorType */
+    (XUD_BCD_USB & 0xFF),           /* 2  bcdUSB */
+    (XUD_BCD_USB >> 8),             /* 3  bcdUSB */
+    USB_CLASS_USE_CLASS,            /* 4  bDeviceClass (from xud_std_descriptors.h) */
+    0,                              /* 5  bDeviceSubClass */
+    0,                              /* 6  bDeviceProtocol */
+    0x40,                           /* 7  bMaxPacketSize */
+    (VENDOR_ID & 0xFF),             /* 8  idVendor */
+    (VENDOR_ID >> 8),               /* 9  idVendor */
+    (PRODUCT_ID & 0xFF),            /* 10 idProduct */
+    (PRODUCT_ID >> 8),              /* 11 idProduct */
+    (DFU_BCD_DEVICE & 0xFF),        /* 12 bcdDevice */
+    (DFU_BCD_DEVICE >> 8),          /* 13 bcdDevice */
     USER_MANUFACTURER_STR_INDEX,    /* 14 iManufacturer */
     USER_PRODUCT_STR_INDEX,         /* 15 iProduct */
     USER_SERIAL_NUMBER_STR_INDEX,   /* 16 iSerialNumber */
@@ -62,25 +62,25 @@ static unsigned char devDesc[] =
 
 static unsigned char cfgDesc[] =
 {
-    0x09,                           /* 0  bLength */
-    USB_DESCTYPE_CONFIGURATION,     /* 1  bDescriptortype */
-    (CFG_DESC_TOTAL_LEN & 0xFF),    /* 2  wTotalLength */
-    (CFG_DESC_TOTAL_LEN >> 8),      /* 3  wTotalLength */
-    INTERFACE_NUMBER_NUM,           /* 4  bNumInterfaces */
-    0x01,                           /* 5  bConfigurationValue */
-    0x00,                           /* 6  iConfiguration */
-    XUD_GET_BMATTR_POWERMODE(),     /* 7  bmAttributes */
-    XUD_BMAX_POWER,                 /* 8  bMaxPower */
+    0x09,                               /* 0  bLength */
+    USB_DESCTYPE_CONFIGURATION,         /* 1  bDescriptortype */
+    (CFG_DESC_TOTAL_LEN & 0xFF),        /* 2  wTotalLength */
+    (CFG_DESC_TOTAL_LEN >> 8),          /* 3  wTotalLength */
+    INTERFACE_NUMBER_NUM,               /* 4  bNumInterfaces */
+    0x01,                               /* 5  bConfigurationValue */
+    0x00,                               /* 6  iConfiguration */
+    XUD_GET_BMATTR_POWERMODE(),         /* 7  bmAttributes */
+    XUD_BMAX_POWER,                     /* 8  bMaxPower */
 
     /* Vendor specific control interface - interfaces must appear in ascending order */
-    0x09,                           /* 0  bLength */
-    USB_DESCTYPE_INTERFACE,         /* 1  bDescriptorType */
-    INTERFACE_NUMBER_CONTROL,       /* 2  bInterfaceNumber */
-    0x00,                           /* 3  bAlternateSetting */
-    0x00,                           /* 4: bNumEndpoints */
-    USB_CLASS_VENDOR_SPECIFIC,      /* 5: bInterfaceClass */
-    USB_CLASS_VENDOR_SPECIFIC,      /* 6: bInterfaceSubClass */
-    USB_CLASS_VENDOR_SPECIFIC,      /* 7: bInterfaceProtocol*/
+    0x09,                               /* 0  bLength */
+    USB_DESCTYPE_INTERFACE,             /* 1  bDescriptorType */
+    INTERFACE_NUMBER_CONTROL,           /* 2  bInterfaceNumber */
+    0x00,                               /* 3  bAlternateSetting */
+    0x00,                               /* 4: bNumEndpoints */
+    USB_CLASS_VENDOR_SPECIFIC,          /* 5: bInterfaceClass */
+    USB_CLASS_VENDOR_SPECIFIC,          /* 6: bInterfaceSubClass */
+    USB_CLASS_VENDOR_SPECIFIC,          /* 7: bInterfaceProtocol*/
     USER_PRODUCT_INTERFACE_STR_INDEX,   /* 8  iInterface */
 
     /* DFU */
