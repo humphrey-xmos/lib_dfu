@@ -17,6 +17,22 @@
  * \{
  */
 
+/** Value of the boot flag that makes the device start in DFU mode, see SetDFUFlag() */
+#define _BOOT_DFU_MODE_FLAG (0x11042011)
+
+/** Set the DFU boot flag
+ *
+ * The flag is held at a fixed RAM address that survives a device reboot, and is read on the
+ * next boot by dfu_check_init_state() to decide whether to start in DFU mode.
+ *
+ * Normally managed by the library's USB request handling. An application may set it, followed
+ * by a reboot, to make the device enumerate in DFU mode, e.g. a bridge whose DFU target is
+ * already in DFU mode at power-up.
+ *
+ * \param x _BOOT_DFU_MODE_FLAG to start in DFU mode on the next boot, 0 to start normally.
+ */
+void SetDFUFlag(unsigned x);
+
 /** Check if DFU mode is active
  * 
  * This is used in a variety of places to coordinate the application.
