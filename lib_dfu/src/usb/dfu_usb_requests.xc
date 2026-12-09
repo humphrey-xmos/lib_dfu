@@ -25,7 +25,6 @@
 #error DFU code requires __XS2A__ or __XS3A__ to be defined
 #endif
 
-#define _BOOT_DFU_MODE_FLAG (0x11042011)
 
 /* Windows core USB/device driver stack may not like device coming off bus for
  * a very short period of less than 500ms. Enforce at least 500ms by waiting.
@@ -43,7 +42,7 @@
 #define DELAY_USB_BEFORE_REBOOT_FROM_DFU_MS   500
 
 /* Store Flag to fixed address */
-static void SetDFUFlag(unsigned x)
+void SetDFUFlag(unsigned x)
 {
     asm volatile("stw %0, %1[0]" :: "r"(x), "r"(FLAG_ADDRESS));
 }
