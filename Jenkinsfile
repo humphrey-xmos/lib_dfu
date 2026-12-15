@@ -1,4 +1,4 @@
-@Library('xmos_jenkins_shared_library@v0.51.1') _
+@Library('xmos_jenkins_shared_library@v0.57.0') _
 
 // Get XCommon CMake.
 // This is required for compiling a factory image for a DFU test using tools 15.2.1
@@ -40,12 +40,12 @@ pipeline {
         )
         string(
             name: 'XMOSDOC_VERSION',
-            defaultValue: 'v8.0.3',
+            defaultValue: 'v8.1.2',
             description: 'xmosdoc version'
         )
         string(
             name: 'INFR_APPS_VERSION',
-            defaultValue: 'v3.4.0',
+            defaultValue: 'v3.6.0',
             description: 'The infr_apps version'
         )
         choice(
@@ -98,10 +98,10 @@ pipeline {
                             steps {
                                 dir("${REPO_NAME}/examples") {
                                     dir("i2c/device") {
-                                        xcoreBuild()
+                                        xcoreBuild(toolsVersion: params.TOOLS_VERSION)
                                     }
                                     dir("i2c/host_xcore") {
-                                        xcoreBuild()
+                                        xcoreBuild(toolsVersion: params.TOOLS_VERSION)
                                     }
                                 }
                             }
@@ -111,7 +111,7 @@ pipeline {
                             steps {
                                 warnError("Repo checks failed")
                                 {
-                                    runRepoChecks("${WORKSPACE}/${REPO_NAME}")
+                                    runRepoChecks(repo_dir: "${WORKSPACE}/${REPO_NAME}", infr_apps_version: params.INFR_APPS_VERSION)
                                 }
                             }
                         }
@@ -119,7 +119,7 @@ pipeline {
                         stage('Doc build') {
                             steps {
                                 dir(REPO_NAME) {
-                                    buildDocs()
+                                    buildDocs(xmosdocVersion: params.XMOSDOC_VERSION)
                                 }
                             }
                         }
@@ -257,11 +257,11 @@ pipeline {
                             // can download an upgrade image built with the latest tools.
                             build_dfu_test_config()
                         }
-                        xcoreBuild(archiveBins: false, cmakeOpts: "-DENABLE_I2S_TIMING_CHECK=ON")
+                        xcoreBuild(toolsVersion: params.TOOLS_VERSION, archiveBins: false, cmakeOpts: "-DENABLE_I2S_TIMING_CHECK=ON")
                         stash includes: '**/bin/**/*.xe, **/bin/**/*.bin', name: 'usb_dfu_xk_bin', useDefaultExcludes: false
                     }
                     dir ("clear_upgrade") {
-                        xcoreBuild(archiveBins: false)
+                        xcoreBuild(toolsVersion: params.TOOLS_VERSION, archiveBins: false)
                     }
                     stash includes: 'clear_upgrade/bin/clear_upgrade.xe', name: 'dfu_clear_upgrade_bin', useDefaultExcludes: false
                 }

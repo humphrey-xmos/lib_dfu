@@ -18,11 +18,14 @@
 # pip-install this one as editable using this repository's setup.py file.  The
 # same modules should appear in the setup.py list as given below.
 
-flake8==7.3.0
-pytest==9.0.2
-pytest-xdist==3.8.0
-fabric==3.2.2
+flake8==7.5.0
+# Cannot support pytest 9.2.0 without updating hardware_test_tools
+pytest==9.1.0
+pytest-xdist==3.9.0
 pyyaml==6.0.3
+
+# Fabric only needed for Raspberry Pi target systems, from Linux agent hosts
+fabric==3.2.3; sys_platform == "linux"
 
 # Development dependencies
 #
