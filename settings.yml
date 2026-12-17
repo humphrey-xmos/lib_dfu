@@ -2,7 +2,7 @@
 ---
 lib_name: lib_dfu
 project: '{{lib_name}}'
-title: '{{lib_name}}: Device Firmware Upgrade (DFU)'
+title: '{{lib_name}}: Device Firmware Upgrade (DFU) Library'
 version: 2.1.0
 
 documentation:
