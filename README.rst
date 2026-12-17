@@ -49,7 +49,7 @@ Development repo
 Required tools
 **************
 
-* XMOS XTC Tools: 15.3.1 or later
+* XMOS XTC Tools: 15.3.1
 
 *********************************
 Required libraries (dependencies)

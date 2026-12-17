@@ -1,7 +1,7 @@
 # This file provides overrides to the Doxyfile configuration
 
 PROJECT_NAME            = lib_dfu
-PROJECT_BRIEF           = "Device Firmware Upgrade (DFU)"
+PROJECT_BRIEF           = "Device Firmware Upgrade (DFU) Library"
 
 INPUT                   = ../lib_dfu/api ../lib_dfu/src ../host
 
